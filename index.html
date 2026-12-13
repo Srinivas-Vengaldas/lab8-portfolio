@@ -1,0 +1,1479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Srinivas Vengaldas — Software engineer building backend, data and ML systems in Washington, DC." />
+  <title>Srinivas Vengaldas — Software Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-deep: #111111;
+      --bg-surface: #141414;
+      --text: #ededed;
+      --text-muted: #9a9a9a;
+      --text-dim: #6b6b6b;
+      --accent: #e8a33d;
+      --border: #333333;
+      --border-hover: #e8a33d;
+      --measure: 70ch;
+      --container-max: 1200px;
+      --pad-x: 48px;
+      --nav-height: 3.75rem;
+      --font-serif: "Fraunces", Georgia, "Times New Roman", serif;
+      --font-sans: "Inter", system-ui, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--nav-height) + 1.5rem);
+      overflow-x: clip;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 1.0625rem;
+      line-height: 1.7;
+      color: var(--text-muted);
+      background: var(--bg-deep);
+      overflow-x: clip;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+    }
+
+    h1, h2, h3 {
+      font-family: var(--font-serif);
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: var(--container-max);
+      min-width: 0;
+      margin: 0 auto;
+      padding: 0 var(--pad-x) 6rem;
+    }
+
+    .prose,
+    .hero-tagline,
+    .about-text p,
+    .project-card p,
+    .contact-lead,
+    .timeline ul {
+      max-width: var(--measure);
+    }
+
+    /* Nav */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      width: 100%;
+      background: var(--bg-deep);
+      /* Contain full-width ::before backdrop without breaking sticky */
+    }
+
+    .nav::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      top: 0;
+      bottom: 0;
+      left: calc(50% - 50vw);
+      width: 100vw;
+      background: var(--bg-deep);
+      pointer-events: none;
+    }
+
+    .nav-bar {
+      position: relative;
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      justify-content: space-between;
+      min-height: var(--nav-height);
+    }
+
+    .nav-rule {
+      height: 1px;
+      background: var(--border);
+      width: 100%;
+    }
+
+    .nav-brand {
+      font-family: var(--font-serif);
+      font-weight: 600;
+      font-size: 1.125rem;
+      color: var(--text);
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    .nav-brand span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 0.25rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links a {
+      position: relative;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      text-decoration: none;
+      padding: 0.35rem 0.55rem;
+      transition: color 0.3s ease;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0.55rem;
+      right: 0.55rem;
+      bottom: 0.1rem;
+      height: 1px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transform-origin: center;
+      opacity: 0;
+      transition: transform 0.35s ease, opacity 0.35s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      color: var(--accent);
+      outline: none;
+    }
+
+    .nav-links a.is-active {
+      color: var(--accent);
+    }
+
+    .nav-links a.is-active::after {
+      transform: scaleX(1);
+      opacity: 1;
+    }
+
+    .nav-toggle {
+      display: none;
+      flex-shrink: 0;
+      width: 2.75rem;
+      height: 2.75rem;
+      padding: 0;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg-deep);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: border-color 0.2s;
+    }
+
+    .nav-toggle:hover {
+      border-color: var(--accent);
+    }
+
+    .nav-toggle-icon {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 5px;
+      width: 1.125rem;
+    }
+
+    .nav-toggle-icon span {
+      display: block;
+      height: 1px;
+      width: 100%;
+      background: var(--text);
+      transition: transform 0.3s ease, opacity 0.2s ease, background 0.2s;
+    }
+
+    .nav-toggle[aria-expanded="true"] .nav-toggle-icon span:nth-child(1) {
+      transform: translateY(6px) rotate(45deg);
+    }
+
+    .nav-toggle[aria-expanded="true"] .nav-toggle-icon span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .nav-toggle[aria-expanded="true"] .nav-toggle-icon span:nth-child(3) {
+      transform: translateY(-6px) rotate(-45deg);
+    }
+
+    /* Reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .hero.reveal {
+      opacity: 1;
+      transform: none;
+    }
+
+    .reveal-delay-1 { transition-delay: 0.08s; }
+    .reveal-delay-2 { transition-delay: 0.16s; }
+    .reveal-delay-3 { transition-delay: 0.24s; }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      isolation: isolate;
+      overflow: visible;
+      min-height: calc(100vh - var(--nav-height));
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 4rem 0 5rem;
+    }
+
+    .hero::before,
+    .hero::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      top: 0;
+      bottom: 0;
+      left: calc(50% - 50vw);
+      width: 100vw;
+      max-width: 100vw;
+      pointer-events: none;
+    }
+
+    .hero::before {
+      background-image:
+        linear-gradient(rgba(237, 237, 237, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(237, 237, 237, 0.04) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: linear-gradient(to bottom, black 0%, black 70%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to bottom, black 0%, black 70%, transparent 100%);
+      animation: hero-grid-drift 90s linear infinite;
+    }
+
+    .hero::after {
+      opacity: 0.045;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+      background-size: 256px 256px;
+      animation: hero-grain-drift 14s steps(8) infinite;
+      mask-image: linear-gradient(to bottom, black 0%, black 72%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to bottom, black 0%, black 72%, transparent 100%);
+    }
+
+    @keyframes hero-grid-drift {
+      from { background-position: 0 0, 0 0; }
+      to { background-position: 56px 56px, 56px 56px; }
+    }
+
+    @keyframes hero-grain-drift {
+      from { background-position: 0 0; }
+      to { background-position: -256px 192px; }
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.875rem;
+      color: var(--text-dim);
+      margin: 0 0 1.25rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(3.25rem, 12vw, 6rem);
+      font-weight: 700;
+      line-height: 0.98;
+      letter-spacing: -0.03em;
+      margin: 0 0 0.75rem;
+      color: var(--text);
+    }
+
+    .hero-role {
+      font-family: var(--font-serif);
+      font-size: clamp(1.35rem, 4vw, 2rem);
+      font-weight: 600;
+      line-height: 1.3;
+      margin: 0 0 1.75rem;
+      min-height: 1.35em;
+      color: var(--accent);
+    }
+
+    .hero-role-typed {
+      display: inline;
+    }
+
+    .hero-cursor {
+      display: inline-block;
+      margin-left: 2px;
+      color: var(--accent);
+      font-weight: 400;
+      animation: hero-cursor-blink 1s step-end infinite;
+    }
+
+    @keyframes hero-cursor-blink {
+      50% { opacity: 0; }
+    }
+
+    .hero-tagline {
+      font-size: clamp(1.0625rem, 2.5vw, 1.25rem);
+      color: var(--text-muted);
+      margin: 0 0 2.25rem;
+      font-weight: 400;
+      line-height: 1.65;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem 1.25rem;
+      align-items: center;
+    }
+
+    .pill {
+      font-size: 0.8125rem;
+      padding: 0.4rem 0.75rem;
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-muted);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 500;
+      font-size: 0.9375rem;
+      padding: 0.65rem 1.1rem;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .btn-primary {
+      color: var(--accent);
+      border-color: var(--accent);
+      background: transparent;
+    }
+
+    .btn-primary:hover {
+      color: var(--text);
+      border-color: var(--text);
+    }
+
+    .btn-ghost {
+      color: var(--text-muted);
+      background: transparent;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Sections */
+    section {
+      padding: 5.5rem 0 0;
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 5vw, 2.75rem);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin: 0 0 2.5rem;
+    }
+
+    /* About */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 2.5rem 3.5rem;
+      align-items: start;
+    }
+
+    .about-photo {
+      width: 100%;
+      max-width: 320px;
+      border: 1px solid var(--border);
+      transition: border-color 0.2s;
+    }
+
+    .about-photo:hover {
+      border-color: var(--border-hover);
+    }
+
+    .about-photo img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+    }
+
+    .about-text p {
+      margin: 0 0 1.25rem;
+    }
+
+    .about-text p strong {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .about-resume {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin: 0.25rem 0 1.75rem;
+    }
+
+    .about-resume svg {
+      width: 1rem;
+      height: 1rem;
+      flex-shrink: 0;
+    }
+
+    .about-highlights {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+      margin-top: 2rem;
+    }
+
+    .stat-card {
+      padding: 1rem;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      transition: border-color 0.2s;
+    }
+
+    .stat-card:hover {
+      border-color: var(--border-hover);
+    }
+
+    .stat-card .value {
+      font-size: 1.25rem;
+      font-weight: 500;
+      color: var(--text);
+      font-family: var(--font-mono);
+    }
+
+    .stat-card .label {
+      font-size: 0.8125rem;
+      color: var(--text-dim);
+      margin-top: 0.35rem;
+    }
+
+    /* Timeline / Experience */
+    .timeline {
+      padding-left: 1.25rem;
+      border-left: 1px solid var(--border);
+    }
+
+    .timeline-item {
+      position: relative;
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: calc(-1.25rem - 4px);
+      top: 0.45rem;
+      width: 7px;
+      height: 7px;
+      background: var(--text-dim);
+    }
+
+    .timeline-head {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1rem;
+      align-items: baseline;
+      margin-bottom: 0.35rem;
+    }
+
+    .timeline-head h3 {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 600;
+    }
+
+    .timeline-date {
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      color: var(--text-dim);
+    }
+
+    .timeline-org {
+      color: var(--text-dim);
+      font-size: 0.9375rem;
+      margin-bottom: 1rem;
+    }
+
+    .timeline ul {
+      margin: 0;
+      padding-left: 1.15rem;
+    }
+
+    .timeline li {
+      margin-bottom: 0.5rem;
+    }
+
+    .timeline li::marker {
+      color: var(--text-dim);
+    }
+
+    /* Projects */
+    .project-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: -1.25rem 0 1.75rem;
+    }
+
+    .project-filter {
+      font-family: var(--font-sans);
+      font-size: 0.875rem;
+      font-weight: 500;
+      padding: 0.45rem 0.8rem;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: border-color 0.25s ease, color 0.25s ease;
+    }
+
+    .project-filter:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .project-filter.is-active {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+      gap: 1rem;
+    }
+
+    .project-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      padding: 1.5rem 1.35rem;
+      display: flex;
+      flex-direction: column;
+      opacity: 1;
+      transition: opacity 0.4s ease, transform 0.4s ease, border-color 0.2s;
+    }
+
+    .project-card.is-filtered-out {
+      opacity: 0;
+      transform: translateY(6px);
+      pointer-events: none;
+    }
+
+    .project-card:hover {
+      border-color: var(--border-hover);
+    }
+
+    .project-card h3 {
+      margin: 0 0 0.75rem;
+      font-size: 1.2rem;
+      font-weight: 600;
+      line-height: 1.35;
+    }
+
+    .project-card p {
+      margin: 0;
+      flex: 1;
+      font-size: 1rem;
+    }
+
+    .project-footer {
+      margin-top: 1.35rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+
+    .project-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      align-self: flex-start;
+      font-size: 0.9375rem;
+      font-weight: 500;
+      text-decoration: none;
+      color: var(--accent);
+      transition: color 0.2s;
+    }
+
+    .project-link:hover {
+      color: var(--text);
+    }
+
+    .project-link svg {
+      width: 1rem;
+      height: 1rem;
+      flex-shrink: 0;
+    }
+
+    .project-link--muted {
+      cursor: default;
+      color: var(--text-dim);
+    }
+
+    .project-link--muted:hover {
+      color: var(--text-dim);
+    }
+
+    .tag {
+      font-size: 0.75rem;
+      padding: 0.2rem 0.5rem;
+      background: var(--bg-deep);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+
+    /* Skills */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1rem;
+    }
+
+    .skill-group {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      padding: 1.25rem 1.35rem;
+      transition: border-color 0.2s;
+    }
+
+    .skill-group:hover {
+      border-color: var(--border-hover);
+    }
+
+    .skill-group h3 {
+      margin: 0 0 1rem;
+      font-size: 1.0625rem;
+      font-weight: 600;
+    }
+
+    .skill-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+
+    .chip {
+      font-size: 0.875rem;
+      padding: 0.25rem 0.55rem;
+      background: var(--bg-deep);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+
+    /* Contact */
+    .contact-box {
+      text-align: left;
+      padding: 1.75rem 1.35rem;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      transition: border-color 0.2s;
+    }
+
+    .contact-box:hover {
+      border-color: var(--border-hover);
+    }
+
+    .contact-box .section-title {
+      margin-bottom: 1rem;
+    }
+
+    .contact-lead {
+      margin: 0 0 2rem;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.25rem;
+    }
+
+    .contact-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.65rem 0.85rem;
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.9375rem;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .contact-link:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .contact-link svg {
+      width: 1.1rem;
+      height: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .site-footer {
+      margin-top: 4.5rem;
+      padding: 1.5rem 0 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .site-footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem 1.5rem;
+    }
+
+    .site-footer-copy {
+      margin: 0;
+      font-size: 0.8125rem;
+      color: var(--text-dim);
+    }
+
+    .site-footer-copy #year {
+      font-family: var(--font-mono);
+    }
+
+    .site-footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+    }
+
+    /* Mobile */
+    @media (max-width: 640px) {
+      :root {
+        --pad-x: 20px;
+      }
+
+      .nav-bar {
+        flex-wrap: wrap;
+        align-items: center;
+      }
+
+      .nav-toggle {
+        display: flex;
+        margin-left: auto;
+      }
+
+      .nav-links {
+        display: none;
+        flex: 1 1 100%;
+        flex-direction: column;
+        align-items: stretch;
+        padding: 0.35rem 0 0.5rem;
+      }
+
+      .nav-links a {
+        padding: 0.7rem 0;
+      }
+
+      .nav-links a::after {
+        left: 0;
+        right: auto;
+        width: 2rem;
+        bottom: 0.45rem;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .hero {
+        min-height: auto;
+        padding: 2.5rem 0 3.5rem;
+      }
+
+      .hero::before,
+      .hero::after {
+        left: 0;
+        width: 100%;
+      }
+
+      .hero h1 {
+        font-size: clamp(2.125rem, 12vw, 3.25rem);
+        line-height: 1.02;
+      }
+
+      .hero-role {
+        font-size: clamp(1.2rem, 5.5vw, 1.5rem);
+        min-height: 1.4em;
+      }
+
+      .hero-tagline {
+        font-size: 1.0625rem;
+      }
+
+      section {
+        padding-top: 3.75rem;
+      }
+
+      .section-title {
+        font-size: clamp(1.75rem, 8vw, 2.25rem);
+        margin-bottom: 1.75rem;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      .about-grid > * {
+        min-width: 0;
+      }
+
+      .about-photo {
+        width: 100%;
+        max-width: min(280px, 100%);
+      }
+
+      .about-highlights {
+        grid-template-columns: 1fr;
+      }
+
+      .about-resume {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .hero-meta {
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%;
+      }
+
+      .hero-meta .pill,
+      .hero-meta .btn {
+        width: 100%;
+        justify-content: center;
+        text-align: center;
+      }
+
+      .timeline-head {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.25rem;
+      }
+
+      .timeline-head h3 {
+        font-size: 1.125rem;
+      }
+
+      .project-card h3 {
+        font-size: 1.0625rem;
+        line-height: 1.4;
+        overflow-wrap: break-word;
+      }
+
+      .project-filters {
+        margin-top: -0.75rem;
+      }
+
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .skills-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-links {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .contact-link {
+        word-break: break-word;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+      .hero::before,
+      .hero::after {
+        animation: none;
+      }
+      .hero-cursor {
+        animation: none;
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="nav" role="banner">
+      <div class="nav-bar">
+        <a href="#top" class="nav-brand" aria-label="Home">SV<span>.</span></a>
+        <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navMenu" aria-label="Open menu">
+          <span class="nav-toggle-icon" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </span>
+        </button>
+        <ul class="nav-links" id="navMenu" role="navigation">
+          <li><a href="#about" data-nav="about">About</a></li>
+          <li><a href="#experience" data-nav="experience">Experience</a></li>
+          <li><a href="#projects" data-nav="projects">Projects</a></li>
+          <li><a href="#skills" data-nav="skills">Skills</a></li>
+          <li><a href="#contact" data-nav="contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="nav-rule" aria-hidden="true"></div>
+    </header>
+
+    <main id="top">
+      <section class="hero reveal" aria-labelledby="hero-title">
+        <div class="hero-inner">
+          <p class="hero-eyebrow">Washington, DC · Open to roles</p>
+          <h1 id="hero-title">Srinivas Vengaldas</h1>
+          <p class="hero-role" aria-live="polite">
+            <span class="hero-role-typed" id="heroRole"></span><span class="hero-cursor" aria-hidden="true">|</span>
+          </p>
+          <p class="hero-tagline">Software engineer building backend, data and ML systems that prove they work.</p>
+          <div class="hero-meta">
+            <span class="pill">Backend · Data · ML</span>
+            <a href="#contact" class="btn btn-primary">Get in touch</a>
+            <a href="#projects" class="btn btn-ghost">See projects</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="about" class="reveal" aria-labelledby="about-title">
+        <h2 class="section-title" id="about-title">About me</h2>
+        <div class="about-grid">
+          <figure class="about-photo reveal reveal-delay-1">
+            <img src="profile.jpg" alt="Portrait of Srinivas Vengaldas" width="280" height="350" loading="lazy" />
+          </figure>
+          <div class="about-text reveal reveal-delay-2">
+            <p>
+              I'm a software engineer focused on <strong>backend, data and machine learning systems</strong>,
+              finishing my M.S. in Information Systems &amp; Technology at
+              <strong>George Washington University</strong> (expected January 2027, GPA 3.68).
+              I earned my B.Tech in Computer Science &amp; Engineering from <strong>Mahindra University</strong>
+              and did deep learning research at the <strong>National University of Singapore</strong>.
+            </p>
+            <p>
+              I like building systems that come with their own measurements—from a fraud engine that scores
+              payments in <strong>1.78&nbsp;ms</strong> to a pipeline that grades every DC Metrobus departure.
+            </p>
+            <p>
+              I'm based in <strong>Washington, DC</strong> and looking for software, data and ML engineering roles.
+            </p>
+            <a class="btn btn-primary about-resume" href="resume.pdf" download>
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M7.5 12L12 16.5m0 0L16.5 12M12 16.5V3" />
+              </svg>
+              Download Resume
+            </a>
+            <div class="about-highlights">
+              <div class="stat-card">
+                <div class="value">3.68</div>
+                <div class="label">M.S. GPA (GWU)</div>
+              </div>
+              <div class="stat-card">
+                <div class="value">Jan '27</div>
+                <div class="label">Expected graduation</div>
+              </div>
+              <div class="stat-card">
+                <div class="value">NUS</div>
+                <div class="label">DL research</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="experience" class="reveal" aria-labelledby="exp-title">
+        <h2 class="section-title" id="exp-title">Experience</h2>
+        <div class="timeline">
+          <article class="timeline-item reveal reveal-delay-1">
+            <div class="timeline-head">
+              <h3>Deep Learning Research Intern</h3>
+              <span class="timeline-date">Jun 2022 — Jul 2022</span>
+            </div>
+            <p class="timeline-org">National University of Singapore · Singapore</p>
+            <ul>
+              <li>Built Xception and VGG19 transfer-learning classifiers in TensorFlow on 2,940 face images, reaching 86% accuracy.</li>
+              <li>Trained with a two-stage schedule (frozen backbone, then fine-tuning the top blocks) with early stopping that restores the best weights.</li>
+              <li>Rebuilt and audited the work in 2026 as Autix, deploying both models in the browser with TensorFlow.js.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section id="projects" class="reveal" aria-labelledby="projects-title">
+        <h2 class="section-title" id="projects-title">Projects</h2>
+        <div class="project-filters" role="tablist" aria-label="Filter projects by category">
+          <button type="button" class="project-filter is-active" data-filter="all" role="tab" aria-selected="true">All</button>
+          <button type="button" class="project-filter" data-filter="backend" role="tab" aria-selected="false">Backend</button>
+          <button type="button" class="project-filter" data-filter="data" role="tab" aria-selected="false">Data</button>
+          <button type="button" class="project-filter" data-filter="ml-ai" role="tab" aria-selected="false">ML/AI</button>
+          <button type="button" class="project-filter" data-filter="agents" role="tab" aria-selected="false">Agents</button>
+        </div>
+        <div class="projects-grid" id="projectsGrid">
+          <article class="project-card reveal reveal-delay-1" data-categories="backend ml-ai">
+            <h3>FraudGraph — Real-Time Payment Fraud Engine</h3>
+            <p>
+              Approves, reviews or declines each card payment in milliseconds with readable reasons, replaying 590,540
+              real transactions. A LightGBM model caught 51.0% of fraud vs 21.4% for rules alone, scoring at 1.78&nbsp;ms p95.
+            </p>
+            <div class="project-footer">
+              <div class="project-tags">
+                <span class="tag">TypeScript</span>
+                <span class="tag">Fastify</span>
+                <span class="tag">Redis</span>
+                <span class="tag">PostgreSQL</span>
+                <span class="tag">LightGBM</span>
+                <span class="tag">ONNX</span>
+              </div>
+              <a class="project-link" href="https://github.com/Srinivas-Vengaldas/Fraud-Graph" target="_blank" rel="noopener noreferrer">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"/></svg>
+                View on GitHub
+              </a>
+            </div>
+          </article>
+          <article class="project-card reveal reveal-delay-2" data-categories="backend ml-ai">
+            <h3>SafeGate — LLM Guardrails Gateway</h3>
+            <p>
+              An OpenAI-compatible proxy that screens prompts, replies and retrieved documents before they reach an LLM.
+              Red-team attack success fell from 31.9% to 5.0%, using my own fine-tuned DeBERTa injection classifier.
+            </p>
+            <div class="project-footer">
+              <div class="project-tags">
+                <span class="tag">Python</span>
+                <span class="tag">FastAPI</span>
+                <span class="tag">PyTorch</span>
+                <span class="tag">ONNX Runtime</span>
+                <span class="tag">Redis</span>
+                <span class="tag">Docker</span>
+              </div>
+              <a class="project-link" href="https://github.com/Srinivas-Vengaldas/SafeGate" target="_blank" rel="noopener noreferrer">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"/></svg>
+                View on GitHub
+              </a>
+            </div>
+          </article>
+          <article class="project-card reveal reveal-delay-3" data-categories="data">
+            <h3>DC Transit Pulse — Bus Reliability Lakehouse</h3>
+            <p>
+              A scheduled Databricks pipeline that grades 45,592 DC Metrobus departures against the timetable. It found
+              75.4% on time, validated against WMATA's own delay feed (r&nbsp;=&nbsp;0.977), at $0 hosting cost.
+            </p>
+            <div class="project-footer">
+              <div class="project-tags">
+                <span class="tag">PySpark</span>
+                <span class="tag">Databricks</span>
+                <span class="tag">Delta Lake</span>
+                <span class="tag">SQL</span>
+                <span class="tag">React</span>
+              </div>
+              <a class="project-link" href="https://github.com/Srinivas-Vengaldas/dc-transit-pulse" target="_blank" rel="noopener noreferrer">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"/></svg>
+                View on GitHub
+              </a>
+            </div>
+          </article>
+          <article class="project-card reveal reveal-delay-1" data-categories="backend ml-ai">
+            <h3>Smart DMV — AI Document Verification (Graduate Capstone)</h3>
+            <p>
+              Moves DC DMV proof-of-residency checks from the counter to before the visit. I managed the six-person team
+              and built the OCR and verification backend that auto-approves clear cases and routes the rest to staff.
+            </p>
+            <div class="project-footer">
+              <div class="project-tags">
+                <span class="tag">Next.js</span>
+                <span class="tag">TypeScript</span>
+                <span class="tag">FastAPI</span>
+                <span class="tag">PaddleOCR</span>
+                <span class="tag">Prisma</span>
+                <span class="tag">Gemini</span>
+              </div>
+              <a class="project-link" href="https://github.com/Srinivas-Vengaldas/Smart-DMV" target="_blank" rel="noopener noreferrer">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"/></svg>
+                View on GitHub
+              </a>
+            </div>
+          </article>
+          <article class="project-card reveal reveal-delay-2" data-categories="ml-ai">
+            <h3>Autix — CNN Comparison in the Browser</h3>
+            <p>
+              My 2022 NUS research project, rebuilt in 2026. I found 8 evaluation bugs, retrained VGG19 and Xception
+              (VGG19: 87.0% accuracy, 0.936 AUC) and deployed both with TensorFlow.js so photos never leave the device.
+            </p>
+            <div class="project-footer">
+              <div class="project-tags">
+                <span class="tag">TensorFlow</span>
+                <span class="tag">Keras</span>
+                <span class="tag">TensorFlow.js</span>
+                <span class="tag">React</span>
+              </div>
+              <a class="project-link" href="https://github.com/Srinivas-Vengaldas/Autix" target="_blank" rel="noopener noreferrer">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"/></svg>
+                View on GitHub
+              </a>
+            </div>
+          </article>
+          <article class="project-card reveal reveal-delay-3" data-categories="agents">
+            <h3>Job Agent — Multi-Agent Job Application Pipeline</h3>
+            <p>
+              A scheduled agent searches company job boards every 3 hours, checks fit, tailors a one-page resume and sends
+              each application to Discord for my approval. It checked 173 postings in its first 3 days.
+            </p>
+            <div class="project-footer">
+              <div class="project-tags">
+                <span class="tag">Claude Code</span>
+              </div>
+              <span class="project-link project-link--muted">Repository not public</span>
+            </div>
+          </article>
+          <article class="project-card reveal reveal-delay-1" data-categories="agents">
+            <h3>DSA Agent — Interview Practice Assistant</h3>
+            <p>
+              An agent that generates data-structure and algorithm practice prompts, runs test cases against your solution,
+              and explains time and space complexity—built as a hands-on companion for technical interview prep.
+            </p>
+            <div class="project-footer">
+              <div class="project-tags">
+                <span class="tag">Claude Code</span>
+                <span class="tag">Python</span>
+              </div>
+              <span class="project-link project-link--muted">Repository not public</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="skills" class="reveal" aria-labelledby="skills-title">
+        <h2 class="section-title" id="skills-title">Skills</h2>
+        <div class="skills-grid">
+          <div class="skill-group reveal reveal-delay-1">
+            <h3>Languages</h3>
+            <div class="skill-chips">
+              <span class="chip">Python</span>
+              <span class="chip">TypeScript</span>
+              <span class="chip">JavaScript</span>
+              <span class="chip">Java</span>
+              <span class="chip">SQL</span>
+              <span class="chip">C/C++</span>
+              <span class="chip">HTML</span>
+              <span class="chip">CSS</span>
+            </div>
+          </div>
+          <div class="skill-group reveal reveal-delay-1">
+            <h3>Backend &amp; APIs</h3>
+            <div class="skill-chips">
+              <span class="chip">Node.js</span>
+              <span class="chip">FastAPI</span>
+              <span class="chip">Fastify</span>
+              <span class="chip">Next.js</span>
+              <span class="chip">REST APIs</span>
+              <span class="chip">JWT auth</span>
+            </div>
+          </div>
+          <div class="skill-group reveal reveal-delay-2">
+            <h3>Data Engineering</h3>
+            <div class="skill-chips">
+              <span class="chip">Apache Spark</span>
+              <span class="chip">PySpark</span>
+              <span class="chip">Databricks</span>
+              <span class="chip">Delta Lake</span>
+              <span class="chip">ETL pipelines</span>
+            </div>
+          </div>
+          <div class="skill-group reveal reveal-delay-2">
+            <h3>Databases</h3>
+            <div class="skill-chips">
+              <span class="chip">PostgreSQL</span>
+              <span class="chip">Redis</span>
+              <span class="chip">MySQL</span>
+              <span class="chip">MongoDB</span>
+              <span class="chip">Prisma</span>
+              <span class="chip">Supabase</span>
+            </div>
+          </div>
+          <div class="skill-group reveal reveal-delay-3">
+            <h3>Machine Learning &amp; AI</h3>
+            <div class="skill-chips">
+              <span class="chip">PyTorch</span>
+              <span class="chip">TensorFlow</span>
+              <span class="chip">LightGBM</span>
+              <span class="chip">scikit-learn</span>
+              <span class="chip">LLMs</span>
+              <span class="chip">RAG</span>
+            </div>
+          </div>
+          <div class="skill-group reveal reveal-delay-3">
+            <h3>Tools</h3>
+            <div class="skill-chips">
+              <span class="chip">Docker</span>
+              <span class="chip">GitHub Actions</span>
+              <span class="chip">Git</span>
+              <span class="chip">Linux</span>
+              <span class="chip">Cursor</span>
+              <span class="chip">Claude Code</span>
+              <span class="chip">Jira</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" class="reveal" aria-labelledby="contact-title">
+        <div class="contact-box">
+          <h2 class="section-title" id="contact-title">Let's build something measurable</h2>
+          <p class="contact-lead">
+            Open to software, data, and ML engineering opportunities. Reach out—I'd love to hear what you're working on.
+          </p>
+          <div class="contact-links">
+            <a class="contact-link" href="mailto:vengaldas02@gmail.com">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
+              </svg>
+              vengaldas02@gmail.com
+            </a>
+            <a class="contact-link" href="https://www.linkedin.com/in/vengaldassrinivas/" target="_blank" rel="noopener noreferrer">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+              </svg>
+              LinkedIn
+            </a>
+            <a class="contact-link" href="https://github.com/Srinivas-Vengaldas" target="_blank" rel="noopener noreferrer">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"/>
+              </svg>
+              GitHub
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="site-footer-inner">
+        <p class="site-footer-copy">© <span id="year"></span> Srinivas Vengaldas</p>
+        <div class="site-footer-links">
+          <a class="contact-link" href="https://github.com/Srinivas-Vengaldas" target="_blank" rel="noopener noreferrer">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"/>
+            </svg>
+            GitHub
+          </a>
+          <a class="contact-link" href="https://www.linkedin.com/in/vengaldassrinivas/" target="_blank" rel="noopener noreferrer">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+            </svg>
+            LinkedIn
+          </a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var yearEl = document.getElementById("year");
+      if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+      var toggle = document.getElementById("navToggle");
+      var menu = document.getElementById("navMenu");
+      if (toggle && menu) {
+        toggle.addEventListener("click", function () {
+          var open = menu.classList.toggle("open");
+          toggle.setAttribute("aria-expanded", open ? "true" : "false");
+          toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+        });
+        menu.querySelectorAll("a").forEach(function (link) {
+          link.addEventListener("click", function () {
+            menu.classList.remove("open");
+            toggle.setAttribute("aria-expanded", "false");
+            toggle.setAttribute("aria-label", "Open menu");
+          });
+        });
+      }
+
+      var navAnchors = document.querySelectorAll(".nav-links a[data-nav]");
+      var navSectionIds = ["about", "experience", "projects", "skills", "contact"];
+      function updateActiveNavLink() {
+        var navOffset = 80;
+        var scrollPos = window.scrollY + navOffset;
+        var activeId = "";
+        navSectionIds.forEach(function (id) {
+          var section = document.getElementById(id);
+          if (section && section.offsetTop <= scrollPos) {
+            activeId = id;
+          }
+        });
+        navAnchors.forEach(function (anchor) {
+          var match = anchor.getAttribute("data-nav") === activeId;
+          anchor.classList.toggle("is-active", match);
+        });
+      }
+      window.addEventListener("scroll", updateActiveNavLink, { passive: true });
+      window.addEventListener("resize", updateActiveNavLink);
+      updateActiveNavLink();
+
+      var filterButtons = document.querySelectorAll(".project-filter");
+      var projectCards = document.querySelectorAll(".project-card[data-categories]");
+      var filterFadeMs = 400;
+
+      function cardMatchesFilter(card, filter) {
+        if (filter === "all") return true;
+        var categories = (card.getAttribute("data-categories") || "").split(/\s+/);
+        return categories.indexOf(filter) !== -1;
+      }
+
+      function applyProjectFilter(filter) {
+        filterButtons.forEach(function (btn) {
+          var active = btn.getAttribute("data-filter") === filter;
+          btn.classList.toggle("is-active", active);
+          btn.setAttribute("aria-selected", active ? "true" : "false");
+        });
+
+        projectCards.forEach(function (card) {
+          var match = cardMatchesFilter(card, filter);
+          if (match) {
+            card.removeAttribute("hidden");
+            card.setAttribute("aria-hidden", "false");
+            window.requestAnimationFrame(function () {
+              card.classList.remove("is-filtered-out");
+            });
+          } else {
+            card.classList.add("is-filtered-out");
+            card.setAttribute("aria-hidden", "true");
+            window.setTimeout(function () {
+              if (card.classList.contains("is-filtered-out")) {
+                card.setAttribute("hidden", "");
+              }
+            }, filterFadeMs);
+          }
+        });
+      }
+
+      filterButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          applyProjectFilter(btn.getAttribute("data-filter") || "all");
+        });
+      });
+
+      var prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (prefersReduced) {
+        filterFadeMs = 0;
+        var reducedStyle = document.createElement("style");
+        reducedStyle.textContent = ".project-card { transition: border-color 0.2s; }";
+        document.head.appendChild(reducedStyle);
+      }
+      if (!prefersReduced) {
+        var reveals = document.querySelectorAll(".reveal");
+        var observer = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("visible");
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { root: null, rootMargin: "0px 0px -8% 0px", threshold: 0.12 }
+        );
+        reveals.forEach(function (el) {
+          observer.observe(el);
+        });
+      } else {
+        document.querySelectorAll(".reveal").forEach(function (el) {
+          el.classList.add("visible");
+        });
+      }
+
+      var roleEl = document.getElementById("heroRole");
+      if (roleEl) {
+        var roles = ["Backend Engineer", "Data Engineer", "ML Engineer"];
+        var roleIdx = 0;
+        var charIdx = 0;
+        var deleting = false;
+
+        if (prefersReduced) {
+          roleEl.textContent = roles[0];
+        } else {
+          (function typeTick() {
+            var phrase = roles[roleIdx];
+            if (!deleting) {
+              charIdx += 1;
+              roleEl.textContent = phrase.slice(0, charIdx);
+              if (charIdx === phrase.length) {
+                deleting = true;
+                window.setTimeout(typeTick, 2200);
+                return;
+              }
+              window.setTimeout(typeTick, 52);
+            } else {
+              charIdx -= 1;
+              roleEl.textContent = phrase.slice(0, charIdx);
+              if (charIdx === 0) {
+                deleting = false;
+                roleIdx = (roleIdx + 1) % roles.length;
+                window.setTimeout(typeTick, 480);
+                return;
+              }
+              window.setTimeout(typeTick, 28);
+            }
+          })();
+        }
+      }
+    })();
+  </script>
+</body>
+</html>
